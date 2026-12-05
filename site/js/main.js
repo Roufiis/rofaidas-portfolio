@@ -100,6 +100,13 @@
     kick();
   };
 
+  /* Dec 5: land on a room at once, no turn (Let's talk rolls up onto Home over it) */
+  R.snap = function (i) {
+    i = mod(i, 3); cancelAnimationFrame(raf); goCb = null; phase = "";
+    ang.x = ang.t = nearestAngle(i); ang.v = 0; dep.x = dep.t = 0; dep.v = 0;
+    site.removeAttribute("data-turned"); paint(); setFace(i, false);
+  };
+
   /* ---------------------------------------------------------- hold & drag */
   var ptr = null, suppressClick = false, holdT = 0;
   function enterOrbit() {
@@ -1077,6 +1084,16 @@
       z.cancel(); lit.getAnimations().forEach(function (a) { a.cancel(); }); bloom.getAnimations().forEach(function (a) { a.cancel(); });
       title.getAnimations().forEach(function (a) { a.cancel(); }); cue.getAnimations().forEach(function (a) { a.cancel(); });
     };
+  };
+
+  /* Dec 5: leave the works page at once, with no dive (Let's talk rolls up onto Home instead) */
+  R.exitWorksNow = function () {
+    if (!page.classList.contains("open") && !site.hasAttribute("data-dive")) return;
+    if (R.closeAll) R.closeAll(true);
+    page.style.transition = "none"; page.classList.remove("open"); restyle(false); void page.offsetWidth;
+    requestAnimationFrame(function () { page.style.transition = ""; });
+    if (vc) vc.style.setProperty("--cs", 0);
+    $("#world").style.visibility = ""; site.removeAttribute("data-dive"); busy = false;
   };
 
   /* and back out of the screen, onto the hill: the dive played in reverse.
@@ -3910,9 +3927,31 @@
   function contactHome() {
     if (cGoing || site.getAttribute("data-mode") !== "contact") return;
     cGoing = true; cUp = 0; cTy = null;
-    R.closeContact();
-    R.route("home");
-    setTimeout(function () { cGoing = false; }, 900);
+    var world = $("#world");
+    /* Home waits behind, already in place */
+    if ((prev === "works" || prev === "all") && R.exitWorksNow) R.exitWorksNow();
+    if (R.snap) R.snap(0);
+    prev = "world";
+    function fin() {
+      /* Let's talk is already out of sight: close it with no fade, or it would flash back in for half a second */
+      layer.style.transition = "none";
+      R.closeContact(true); void layer.offsetWidth;
+      [layer, world].forEach(function (el) { el.getAnimations().forEach(function (a) { if (a.id === "cube") a.cancel(); }); el.style.backfaceVisibility = el.style.webkitBackfaceVisibility = ""; });
+      world.style.visibility = "";
+      requestAnimationFrame(function () { layer.style.transition = ""; });
+      cGoing = false;
+    }
+    if (reduced) { fin(); return; }
+    /* Let's talk is the front face, Home the face on top: the cube turns a quarter so Home comes down to the front */
+    var h = innerHeight, d = (h / 2).toFixed(1), P = Math.round(Math.max(1400, h * 2.4)), back = (h * 0.16).toFixed(1);
+    function face(base, a, z) { return "perspective(" + P + "px) translateZ(-" + d + "px) translateZ(-" + z + "px) rotateX(" + (base + a) + "deg) translateZ(" + d + "px)"; }
+    var steps = [[0, 0, 0], [0.5, -45, back], [1, -90, 0]];
+    var opts = { duration: 1150, easing: "cubic-bezier(.65,0,.3,1)", fill: "both", id: "cube" };
+    [layer, world].forEach(function (el) { el.style.backfaceVisibility = el.style.webkitBackfaceVisibility = "hidden"; });
+    world.style.visibility = "visible";
+    var front = layer.animate(steps.map(function (k) { return { offset: k[0], transform: face(0, k[1], k[2]) }; }), opts);
+    world.animate(steps.map(function (k) { return { offset: k[0], transform: face(90, k[1], k[2]) }; }), opts);
+    front.onfinish = fin;
   }
   layer.addEventListener("wheel", function (e) {
     if (site.getAttribute("data-mode") !== "contact") return;

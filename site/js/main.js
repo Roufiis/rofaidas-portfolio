@@ -3890,7 +3890,7 @@
       $("#talkMe").animate([{ transform: "translateX(calc(-50% + 0px)) scale(.6)", opacity: 0 }, { transform: "translateX(-50%) scale(1)", opacity: 1 }], { duration: 900, delay: 300, easing: "cubic-bezier(.34,1.56,.64,1)", fill: "backwards" });
     }
     if (R.soundOn()) R.chime([587, 784, 988], 0.08, 0.04);
-    setTimeout(function () { $("#contactClose").focus({ preventScroll: true }); }, reduced ? 0 : 300);
+    setTimeout(function () { var cp = $("#contactPage"); if (cp) cp.focus({ preventScroll: true }); }, reduced ? 0 : 300);   /* Dec 5: the close (x) button was removed */
   };
   R.closeContact = function (instant) {
     if (!layer.classList.contains("open")) return;
@@ -3902,7 +3902,7 @@
     a.onfinish = fin;
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   };
-  $("#contactClose").addEventListener("click", function () { R.closeContact(); });
+
   addEventListener("keydown", function (e) { if (e.key === "Escape" && site.getAttribute("data-mode") === "contact") { R.closeContact(); e.preventDefault(); } });
 
   var glass = $("#glass");

@@ -44,6 +44,9 @@ jobs:
           if [ "$BR" != "main" ]; then
             curl -s -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" --data '{"production_branch":"main"}' "$API" | jq -c '{success, errors, branch: .result.production_branch}'
           fi
+      # every deploy stamps the page's script and style links with this commit, so a browser never mixes a new page with an old cached script
+      - name: Stamp script and style links with this commit
+        run: sed -i -E "s/\?v=[A-Za-z0-9]+\"/?v=${GITHUB_SHA::7}\"/g" site/index.html && grep -o '?v=[a-z0-9]*' site/index.html | sort | uniq -c
       - name: Deploy the site
         uses: cloudflare/wrangler-action@v3
         with:

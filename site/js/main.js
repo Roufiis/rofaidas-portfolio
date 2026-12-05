@@ -3905,6 +3905,26 @@
 
   addEventListener("keydown", function (e) { if (e.key === "Escape" && site.getAttribute("data-mode") === "contact") { R.closeContact(); e.preventDefault(); } });
 
+  /* Dec 5 (Doha): scrolling up past the top of Let's talk (wheel or a finger pulling down) goes back to Home */
+  var cUp = 0, cUpT = 0, cTy = null, cGoing = false;
+  function contactHome() {
+    if (cGoing || site.getAttribute("data-mode") !== "contact") return;
+    cGoing = true; cUp = 0; cTy = null;
+    R.closeContact();
+    R.route("home");
+    setTimeout(function () { cGoing = false; }, 900);
+  }
+  layer.addEventListener("wheel", function (e) {
+    if (site.getAttribute("data-mode") !== "contact") return;
+    if (layer.scrollTop <= 0 && e.deltaY < 0) {
+      cUp += -e.deltaY; clearTimeout(cUpT); cUpT = setTimeout(function () { cUp = 0; }, 450);
+      if (cUp > 220) contactHome();
+    } else cUp = 0;
+  }, { passive: true });
+  layer.addEventListener("touchstart", function (e) { cTy = layer.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  layer.addEventListener("touchmove", function (e) { if (cTy !== null && e.touches[0].clientY - cTy > 140) contactHome(); }, { passive: true });
+  layer.addEventListener("touchend", function () { cTy = null; }, { passive: true });
+
   var glass = $("#glass");
   glass.addEventListener("pointermove", function (e) {
     var r = glass.getBoundingClientRect(); glass.style.setProperty("--gx", (e.clientX - r.left) + "px"); glass.style.setProperty("--gy", (e.clientY - r.top) + "px");

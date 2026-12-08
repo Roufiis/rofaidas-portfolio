@@ -2461,3 +2461,17 @@ html:not(.editing) .ed-hidden{display:none !important}
 }
 /* Dec 8: squarer landscape screens (iPad, 4:3 monitors): keep her face in the frame */
 @media (orientation:landscape) and (max-aspect-ratio:3/2){ .f-home{--fx:.8} }
+/* Dec 8 (Doha): upright tablets keep the default Home (title with the player beside it, the painting filling the
+   screen, framed on her); the rest of the site uses the phone layout there */
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){
+  .f-home{--u:calc(100vw / 1400);--fx:1;--fy:1}   /* right edge of the painting: her face, the laptop door and the notebook stay in frame */
+  .f-home .art{--W:max(100vw, calc(var(--vh) * var(--arw) / var(--arh)));--H:max(var(--vh), calc(100vw * var(--arh) / var(--arw)));
+    left:calc((100vw - var(--W)) * var(--fx));top:calc((var(--vh) - var(--H)) * var(--fy))}
+  .f-home .home-ui{left:calc(112 * var(--u));top:calc(192 * var(--u));width:calc(1228.2 * var(--u));height:calc(400 * var(--u))}
+  .f-home .pill{position:absolute;height:calc(52 * var(--u));padding:0 calc(24 * var(--u));gap:calc(12 * var(--u));
+    font-size:calc(20.16 * var(--u));line-height:calc(28.8 * var(--u));white-space:nowrap;max-width:none}
+  .f-home .pill i{width:calc(11.5 * var(--u));height:calc(11.5 * var(--u))}
+  .f-home .pill-t{white-space:nowrap}
+  .f-home .home-title{position:absolute;left:0;top:calc(77.2 * var(--u));margin-top:0;font-size:calc(148 * var(--u));letter-spacing:calc(-12 * var(--u));white-space:nowrap}
+  .f-home .vibes{--u:inherit;position:absolute;left:calc(492 * var(--u));top:calc(243 * var(--u));margin-top:0}
+}

@@ -1,4 +1,7 @@
 /* Rofaida Abdelwahap portfolio scripts */
+/* Dec 8: phones, and tablets held upright, share the phone layout */
+window.PHONE_MQ = "(max-width:760px), (max-width:1100px) and (orientation:portrait)";
+window.isPhone = function () { return matchMedia(window.PHONE_MQ).matches; };
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -209,10 +212,11 @@
     navLinks.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("data-go") === cur ? "page" : "false"); });
     /* the header names the page you are on, with a small swap when it changes */
     /* on the project pages the compass becomes the way back */
-    var back = m === "case";
+    var back = m === "case" || m === "works" || (m === "world" && face === 2);   /* Dec 8: works page and About get Back too */
+    site.toggleAttribute("data-back", back);
     if (cpBtn) {
       if (back) {
-        cpBtn.setAttribute("aria-label", "Back to the projects");
+        cpBtn.setAttribute("aria-label", m === "case" ? "Back to the projects" : m === "works" ? "Back to the laptop" : "Back to Home");
         cpBtn.removeAttribute("aria-haspopup"); cpBtn.removeAttribute("aria-expanded");
       } else {
         cpBtn.removeAttribute("aria-label"); cpBtn.setAttribute("aria-haspopup", "dialog"); cpBtn.setAttribute("aria-expanded", site.hasAttribute("data-compass") ? "true" : "false");
@@ -381,6 +385,8 @@
   cpBtn.addEventListener("click", function () {
     var m = site.getAttribute("data-mode");
     if (m === "case") { if (R.closeCase) R.closeCase(); return; }
+    if (m === "works") { if (R.exitWorks) R.exitWorks(); return; }
+    if (m === "world" && face === 2) { R.go(0); return; }
     cp.hidden || site.hasAttribute("data-cpout") ? openCompass() : closeCompass();
   });
   cp.addEventListener("click", function (e) {
@@ -1101,7 +1107,7 @@
      the laptop, the screen flickers off and the title floats back in. */
   /* phones: each folder sticks once its bottom reaches the screen's bottom, so the next one slides over it */
   function stickFolders() {
-    var phone = matchMedia("(max-width:760px)").matches, vh = innerHeight;
+    var phone = isPhone(), vh = innerHeight;
     $$("#stack .folder:not(.see)").forEach(function (f) { f.style.setProperty("--stick", phone ? Math.min(0, vh - f.offsetHeight) + "px" : "0px"); });
   }
   addEventListener("resize", stickFolders); addEventListener("load", stickFolders); setTimeout(stickFolders, 1200);
@@ -1175,7 +1181,7 @@
      Each project is a folder in a stack. They stick at the top as you scroll,
      the next one sliding over the last, and every tab stays in reach. */
   var folders = $$(".folder.f1,.folder.f2,.folder.f3"), VH = innerHeight, mobile = false;
-  function layoutFolders() { VH = innerHeight; mobile = innerWidth <= 760; onScroll(); }
+  function layoutFolders() { VH = innerHeight; mobile = isPhone(); onScroll(); }
   function onScroll() {
     if (mobile) return;
     var st = page.scrollTop;
@@ -2621,7 +2627,7 @@
     return QUADS[kind].map(function (p) { return [r.left + p[0] * sx, r.top + p[1] * sy]; });
   }
   function restRect(el) {
-    var w = el.offsetWidth, h = el.offsetHeight, x = (innerWidth - w) / 2, y = innerWidth <= 760 ? 128 : Math.max(80, (innerHeight - h) / 2 + 24);
+    var w = el.offsetWidth, h = el.offsetHeight, x = (innerWidth - w) / 2, y = isPhone() ? 128 : Math.max(80, (innerHeight - h) / 2 + 24);
     return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
   }
   var ease = function (t) { return 1 - Math.pow(1 - t, 4); };
@@ -2641,7 +2647,7 @@
   R.openSheet = function (kind, from) {
     if (open || site.getAttribute("data-mode") !== "world") return;
     var el = SHEET[kind]; open = kind; opener = from || null;
-    var mob = innerWidth <= 760;
+    var mob = isPhone();
     el.classList.toggle("m-flow", mob);
     wrap.classList.add("open"); wrap.setAttribute("aria-hidden", "false");
     site.setAttribute("data-sheet", kind);
@@ -2687,7 +2693,7 @@
     }
   });
   addEventListener("resize", function () {
-    if (!open) return; var el = SHEET[open]; el.classList.toggle("m-flow", innerWidth <= 760);
+    if (!open) return; var el = SHEET[open]; el.classList.toggle("m-flow", isPhone());
     deckleAll(el);
     var rr = restRect(el); el.style.transform = "translate(" + rr[0][0] + "px," + rr[0][1] + "px)"; placeSel(null, true);
   });
@@ -2814,7 +2820,7 @@
     front.setAttribute("aria-hidden", String(on)); back.setAttribute("aria-hidden", String(!on));
     intro.setAttribute("aria-labelledby", on ? "jr-title" : "ab-title");
     if (focus) (on ? $("#turnBack") : $("#turnBtn")).focus({ preventScroll: true });
-    if (innerWidth <= 760) deckleAll(intro);
+    if (isPhone()) deckleAll(intro);
   }
   function animateTurn(to, opts) {
     opts = opts || {};
@@ -2822,7 +2828,7 @@
     var from = turn, dist = Math.abs(to - from);
     if (to === 1 && from < 1 && R.soundOn()) rustle();
     if (to === 0 && from > 0.5 && R.soundOn()) rustle();
-    if (reduced || innerWidth <= 760 || dist < 0.001) { paintTurn(to); settle(to === 1, opts.focus); return; }
+    if (reduced || isPhone() || dist < 0.001) { paintTurn(to); settle(to === 1, opts.focus); return; }
     intro.classList.add("turning"); intro.classList.remove("settled");
     var dur = (opts.release ? 260 : 420) + 680 * dist, t0 = performance.now();
     var ez = opts.release ? function (k) { return 1 - Math.pow(1 - k, 3); } : function (k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
@@ -2836,7 +2842,7 @@
   R.resetLeaf = function () { cancelAnimationFrame(turnRaf); paintTurn(0); settle(false, false); };
 
   function startDrag(e, dir) {
-    if (e.button > 0 || innerWidth <= 760) return;
+    if (e.button > 0 || isPhone()) return;
     if (dir > 0 && e.target.closest(".sticker,.close,a")) return;
     if (dir < 0 && e.target.closest(".close,a,.jr-detail")) return;
     var w = intro.getBoundingClientRect().width;
@@ -2888,7 +2894,7 @@
   });
   /* mobile: a sideways swipe turns the page */
   var sw = null;
-  intro.addEventListener("touchstart", function (e) { if (innerWidth <= 760 && !e.target.closest(".sticker")) sw = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  intro.addEventListener("touchstart", function (e) { if (isPhone() && !e.target.closest(".sticker")) sw = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
   intro.addEventListener("touchend", function (e) {
     if (!sw) return; var t = e.changedTouches[0], dx = t.clientX - sw[0], dy = t.clientY - sw[1]; sw = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) setFlip(dx < 0, false);

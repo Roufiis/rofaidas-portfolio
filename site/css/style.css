@@ -50,7 +50,7 @@
   padding:5px 11px;border-radius:999px;cursor:var(--cur)}
 .kc-sound[aria-pressed="true"]{background:#29480E;color:#FFFEEB;border-color:#29480E}
 
-@media (max-width:860px){
+@media (max-width:860px), (max-width:1100px) and (orientation:portrait){
   .kc-hero{height:auto;min-height:0;padding-bottom:26px;grid-template-rows:auto auto auto auto;row-gap:10px}
   .kc-stage{height:min(64svh,520px)}
   .kc-grid{top:clamp(90px,24vw,180px);width:min(560px,82vw)}
@@ -755,7 +755,7 @@ button.aw-btn{appearance:none;background:transparent;cursor:var(--cur)}
 /* ------------------------------------------------------------ let's talk */
 .contact-page{z-index:85;overflow-y:auto;overscroll-behavior:contain;background:#A9DBFF}
 .c-close{position:fixed;z-index:80;left:calc(48 * var(--u));top:calc(32 * var(--u));color:var(--cream)}
-.talk{position:relative;overflow:hidden;background:#A9DBFF}
+.talk{position:relative;overflow:hidden;background:#A9DBFF;min-height:100%}   /* Dec 8: fills tall screens (upright tablets) */
 .talk .frame{height:calc(1270 * var(--u))}
 .talk-sky{position:absolute;left:calc(-9.33 * var(--u));top:calc(-415.57 * var(--u));width:calc(1939.08 * var(--u));height:calc(1776.26 * var(--u));opacity:.8;pointer-events:none}
 .talk-hill{position:absolute;left:calc(-9.33 * var(--u));top:calc(512 * var(--u));width:calc(1929.33 * var(--u));height:calc(1820.8 * var(--u));pointer-events:none}
@@ -816,7 +816,7 @@ button.aw-btn{appearance:none;background:transparent;cursor:var(--cur)}
 }
 
 /* ================================================================ mobile */
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   :root{--u:calc(100vw / 760)}
   .gnav{top:12px;width:calc(100vw - 32px);transform:translateX(-50%);padding:6px}
   .gnav .me{width:36px;height:36px}
@@ -1000,15 +1000,15 @@ button.aw-btn{appearance:none;background:transparent;cursor:var(--cur)}
 .ic-word{font:400 16px/1 Archivo,var(--sans);letter-spacing:1px;text-transform:uppercase}
 .ic-arrow{width:14px;height:14px;flex:none}
 .intro-cue .cue-m{display:none}
-@media (max-width:760px){.intro-cue{bottom:32px}.intro-cue .cue-d{display:none}.intro-cue .cue-m{display:block}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.intro-cue{bottom:32px}.intro-cue .cue-d{display:none}.intro-cue .cue-m{display:block}}
 /* "Select an element to see": no glass, cream type and arrow, 24px lower */
 .selhint{bottom:48px;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;height:auto;
   color:#FFFEEB;filter:drop-shadow(0 1px 2px rgba(2,21,28,.4)) drop-shadow(0 2px 12px rgba(2,21,28,.25))}
 .selhint img{filter:brightness(0) invert(99%) sepia(6%) saturate(600%) hue-rotate(10deg)}
 .site[data-theme="night"] .selhint{background:none;border:0;color:#FFFEEB}
-@media (max-width:760px){.selhint{bottom:40px}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.selhint{bottom:40px}}
 .turnhint{bottom:16px}
-@media (max-width:760px){.turnhint{bottom:12px}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.turnhint{bottom:12px}}
 
 /* ---------------------------------------------------------- case study page
    Rises over the works page like a sheet pulled up from the folder. Cream
@@ -1062,7 +1062,7 @@ button.aw-btn{appearance:none;background:transparent;cursor:var(--cur)}
 .cs-next svg{width:calc(120 * var(--u));height:calc(120 * var(--u));transition:transform .5s var(--spring)}
 .cs-next:hover svg{transform:translate(calc(10 * var(--u)),calc(-10 * var(--u)))}
 .cs-next:focus-visible{outline:none}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .cs-in{padding:88px 16px 0}
   .cs-crumb{font-size:12px}
   .cs-hero{padding:40px 0 32px}
@@ -1096,14 +1096,14 @@ button.aw-btn{appearance:none;background:transparent;cursor:var(--cur)}
   font:500 16px/1 var(--sans);color:#FFFEEB;filter:drop-shadow(0 1px 2px rgba(2,21,28,.4)) drop-shadow(0 2px 12px rgba(2,21,28,.25))}
 #aboutCue img{width:20px;height:20px;animation:nudge 1.8s ease-in-out infinite;filter:brightness(0) invert(99%) sepia(6%) saturate(600%) hue-rotate(10deg)}
 .site[data-theme="night"] #aboutCue{background:none;border:0;color:#FFFEEB}
-@media (max-width:760px){#aboutCue{bottom:40px;font-size:14px;height:auto;padding:0;white-space:nowrap;max-width:none}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){#aboutCue{bottom:40px;font-size:14px;height:auto;padding:0;white-space:nowrap;max-width:none}}
 @media (prefers-reduced-motion:reduce){#aboutCue img{animation:none}}
 /* the laptop cue matches the home and notebook cues: cream words and a nudging arrow, no pill */
 #worksCue{bottom:48px;gap:8px;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
   font:500 16px/1 var(--sans);color:#FFFEEB;filter:drop-shadow(0 1px 2px rgba(2,21,28,.4)) drop-shadow(0 2px 12px rgba(2,21,28,.25))}
 #worksCue img{width:20px;height:20px;animation:nudge 1.8s ease-in-out infinite;filter:brightness(0) invert(99%) sepia(6%) saturate(600%) hue-rotate(10deg)}
 .site[data-theme="night"] #worksCue{background:none;border:0;color:#FFFEEB}
-@media (max-width:760px){#worksCue{bottom:40px;font-size:14px;height:auto;padding:0;white-space:nowrap;max-width:none}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){#worksCue{bottom:40px;font-size:14px;height:auto;padding:0;white-space:nowrap;max-width:none}}
 @media (prefers-reduced-motion:reduce){#worksCue img{animation:none}}
 #worksCue{transition:opacity .35s var(--ease-out)}
 #worksCue.gone{opacity:0 !important;pointer-events:none}
@@ -1113,7 +1113,7 @@ button.aw-btn{appearance:none;background:transparent;cursor:var(--cur)}
 .gnav .links a::before{content:"";position:absolute;inset:-14px -8px}
 .resume{position:relative}.resume::before{content:"";position:absolute;inset:-6px}
 .aw-filter button{position:relative}.aw-filter button::before{content:"";position:absolute;inset:-12px -3px}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .gnav .me{width:44px;height:44px;margin:-4px 0;padding:4px;overflow:visible;background:none}
   .gnav .me img{border-radius:999px}
   .gnav .links{gap:18px}
@@ -1190,7 +1190,7 @@ button.aw-btn{appearance:none;background:transparent;cursor:var(--cur)}
 .cs-table td.yes{color:#2E6B3F;font-weight:700}.cs-table td.no{color:rgba(125,27,48,.7)}
 .cs-table .sr,.cs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cs-nda{font:400 calc(20 * var(--u))/1.5 var(--sans);color:var(--moss)}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .cs-tldr{padding-bottom:32px}.cs-tldr .cs-lbl{padding:20px 0 14px}
   .cs-tldr ol{grid-template-columns:1fr;gap:10px}
   .cs-tldr li{padding:22px 18px 22px;border-radius:14px}.cs-tldr li::before{left:18px;width:40px}
@@ -1244,7 +1244,7 @@ button.aw-btn{appearance:none;background:transparent;cursor:var(--cur)}
 .cs-todo b{display:block;margin-bottom:calc(4 * var(--u));font:600 calc(13 * var(--u))/1.2 var(--narrow);text-transform:uppercase;letter-spacing:.1em;color:#9a6c00}
 .cs-tldr li.t2 .cs-todo{background:rgba(255,254,235,.12);border-color:#F2C230;color:var(--cream)}
 .cs-tldr li.t2 .cs-todo b{color:#F2C230}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .cs-phone{gap:10px}.cs-phone .pf{width:200px;padding:6px;border-radius:30px}.cs-phone .pf img{border-radius:24px}
   .cs-phone figcaption{max-width:200px;font-size:13px}
   .cs-strip{gap:16px;margin:4px -16px 16px;padding:16px 16px 24px}
@@ -1289,7 +1289,7 @@ button.aw-btn{appearance:none;background:transparent;cursor:var(--cur)}
 .cs-motion-notes{list-style:none;margin:calc(28 * var(--u)) 0 0;padding:0;display:grid;gap:calc(10 * var(--u))}
 .cs-motion-notes li{display:grid;grid-template-columns:calc(240 * var(--u)) 1fr;gap:calc(16 * var(--u));padding-top:calc(10 * var(--u));border-top:1px solid rgba(41,72,14,.15);font:400 calc(18 * var(--u))/1.5 var(--sans)}
 .cs-motion-notes b{font-weight:500}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .cs-demos{gap:16px;margin-top:20px}
   .cs-demo{width:100%}
   .dm-stage{--u:calc(min(100vw - 32px,380px) / 380);width:100%;max-width:380px}
@@ -1333,8 +1333,8 @@ button.aw-btn{appearance:none;background:transparent;cursor:var(--cur)}
 .awg-card:focus-visible{outline:none}
 .awg-card:focus-visible .awg-cover{outline:2px solid var(--cream);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.awg-cover,.awg-arrow{transition:none}}
-@media (max-width:1100px) and (min-width:761px){.awg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){
+@media (max-width:1100px) and (min-width:761px) and (orientation:landscape){.awg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .aw-head{flex-direction:column;gap:14px}
   .aw-view{margin-top:0;padding:3px}.aw-view button{padding:0 14px;font-size:13px;gap:6px}.aw-view button svg{width:15px;height:15px}
   .aw-body.v-grid .aw-title{font-size:clamp(36px,12vw,56px);letter-spacing:-.06em;padding-right:64px}
@@ -1407,7 +1407,7 @@ a.awr-btn{text-decoration:none}
 .awr-end svg{width:calc(18 * var(--u));height:calc(18 * var(--u));min-width:14px;min-height:14px;transition:transform .4s var(--spring)}
 .awr-end a:hover svg,.awr-end a:focus-visible svg{transform:translate(2px,-2px)}
 .awr-end a:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:4px}
-@media (max-width:760px){.awr-end{padding:32px 0 12px}.awr-end p{font-size:15px}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.awr-end{padding:32px 0 12px}.awr-end p{font-size:15px}}
 .aw-view{display:none}
 .awr-tile{position:relative;flex:none;height:calc(420 * var(--u));margin:0;border-radius:calc(10 * var(--u));overflow:hidden}
 .awr-tile.cover{width:calc(740 * var(--u));display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;padding:calc(28 * var(--u));color:rgba(255,254,235,.96)}
@@ -1419,7 +1419,7 @@ a.awr-btn{text-decoration:none}
 .awr-tile.shot{width:auto;aspect-ratio:414/896;background:#f4f4f2;border-radius:calc(20 * var(--u));box-shadow:inset 0 0 0 calc(4 * var(--u)) #141613}
 .awr-tile.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:calc(18 * var(--u));padding:calc(4 * var(--u))}
 @media (prefers-reduced-motion:reduce){.awr-more,.awr-desc{transition:none}}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .aw-body.v-reel .aw-title{font-size:clamp(36px,12vw,56px);letter-spacing:-.06em;padding-right:64px}
   .awr-row{grid-template-columns:30px minmax(0,1fr) auto !important;column-gap:10px;row-gap:10px;padding:22px 0}
   .awr-n{font-size:12px}
@@ -1488,12 +1488,12 @@ a.awr-btn{text-decoration:none}
 /* a longer, eased hang under the maroon too */
 .aw-body::after{height:calc(520 * var(--u));background:linear-gradient(to bottom,var(--maroon) 0%,color-mix(in srgb,var(--maroon) 88%,transparent) 18%,color-mix(in srgb,var(--maroon) 66%,transparent) 36%,
   color-mix(in srgb,var(--maroon) 40%,transparent) 56%,color-mix(in srgb,var(--maroon) 16%,transparent) 76%,transparent)}
-@media (max-width:760px){.aw-sky{min-height:760px;padding-top:440px}.aw-body::after{height:260px}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.aw-sky{min-height:760px;padding-top:440px}.aw-body::after{height:260px}}
 /* contact already stands in the sky and meadow: only the glass bar, low on the hill */
 .talk .frame{height:calc(1560 * var(--u))}
 .talk-glass{position:absolute;left:0;right:0;margin:0 auto;top:calc(1290 * var(--u));z-index:2}
 .talk-foot{top:calc(1500 * var(--u))}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .sky-end{min-height:440px;padding:200px 16px 110px}
   .sky-glass{width:min(100%,280px);height:60px;border-radius:18px}
   .sky-glass p{font-size:10px;letter-spacing:.38em;padding-left:.38em}
@@ -1505,7 +1505,7 @@ a.awr-btn{text-decoration:none}
    behind the glass (no separate picture, no sticky curtain here) */
 .sky-end.peek-end{position:relative;z-index:5;min-height:calc(600 * var(--u));padding:calc(220 * var(--u)) calc(112 * var(--u)) calc(220 * var(--u));background:none;isolation:auto}
 .sky-end.peek-end::before{display:none}
-@media (max-width:760px){.sky-end.peek-end{min-height:320px;padding:140px 16px 110px}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.sky-end.peek-end{min-height:320px;padding:140px 16px 110px}}
 /* over the pale drifting clouds the glass needs a touch of blue so the white words stay readable */
 .peek-end .sky-glass{background:linear-gradient(170deg,rgba(255,255,255,.2) 0%,rgba(46,134,200,.14) 55%,rgba(46,134,200,.2) 100%)}
 .peek-end .sky-glass p{text-shadow:0 1px calc(14 * var(--u)) rgba(0,48,110,.5)}
@@ -1534,7 +1534,7 @@ a.awr-btn{text-decoration:none}
 .cs-vid video{background:#dcd6f6}
 .awr-tile.pic{width:auto;background:transparent;border-radius:calc(14 * var(--u))}
 .awr-tile.pic img{display:block;width:100%;height:100%;object-fit:cover}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .cs-figs{gap:12px;margin:4px 0 28px}.cs-figs.two{grid-template-columns:1fr}
   .cs-fig{padding:8px;border-radius:18px}.cs-fig img,.cs-fig video{border-radius:12px}
   .cs-fig figcaption{margin:10px 4px 2px;font-size:13px}
@@ -1543,14 +1543,14 @@ a.awr-btn{text-decoration:none}
 
 /* stats: one row for however many there are (Sadeem has four) */
 .cs-stats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-@media (max-width:760px){.cs-stats{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.cs-stats{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
 /* boards sit straight on the page (Doha, Oct 26): no white card, and the white inside each picture
    takes the page's beige. Multiply turns white into exactly --cream and leaves colours almost as they are;
    the figure carries the cream itself so the blend works even mid-reveal. */
 .cs-fig{padding:0;background:var(--cream);border-radius:0;box-shadow:none}
 .cs-fig img,.cs-fig video{mix-blend-mode:multiply;border-radius:0}
 .cs-fig figcaption{margin:calc(12 * var(--u)) 0 0}
-@media (max-width:760px){.cs-fig{padding:0;border-radius:0}.cs-fig img,.cs-fig video{border-radius:0}.cs-fig figcaption{margin:8px 0 0}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.cs-fig{padding:0;border-radius:0}.cs-fig img,.cs-fig video{border-radius:0}.cs-fig figcaption{margin:8px 0 0}}
 
 /* ---- Maaliy (Oct 26): two-column pairs, board callouts as text, type specimens */
 .cs-pairs.two li{grid-template-columns:1fr 1fr}
@@ -1561,7 +1561,7 @@ a.awr-btn{text-decoration:none}
 .cs-type b{font:500 calc(24 * var(--u))/1.2 var(--sans)}
 .cs-type small{font:400 calc(17 * var(--u))/1.4 var(--sans);color:var(--moss)}
 .cs-type .ty-s{margin-top:calc(14 * var(--u));font-size:calc(22 * var(--u));line-height:1.5;color:#3a3550;overflow-wrap:anywhere}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .cs-pairs.two li{grid-template-columns:1fr}
   .cs-notes{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;list-style:none;margin:-16px 0 28px;padding:0;display:grid;gap:8px}
   .cs-notes li{font:400 14px/1.45 var(--sans);color:var(--moss);padding-left:12px;border-left:2px solid var(--ph,#522E93)}
@@ -1618,7 +1618,7 @@ a.awr-btn{text-decoration:none}
 .cs-measure b{display:block;margin-top:calc(12 * var(--u));font:500 calc(23 * var(--u))/1.3 var(--sans)}
 .cs-measure p{margin:calc(10 * var(--u)) 0 0!important;font:400 calc(19 * var(--u))/1.5 var(--sans)!important}
 .cs-measure .ms-t{color:var(--leaf)}.cs-measure .ms-t span{font-weight:600}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .cs-jump{top:62px;width:100%;justify-content:space-between;padding:4px;gap:2px;margin-bottom:20px}
   .cs-jump a{padding:0 10px;font-size:13px;gap:6px;flex:1;justify-content:center}.cs-jump a i{display:none}
   .cs-lead{font-size:21px!important;margin-top:14px!important}
@@ -1700,7 +1700,7 @@ a.awr-btn{text-decoration:none}
 .cp-cta:hover{background:#1f3a0a}.cp-cta:hover svg{transform:translate(3px,-3px)}
 .cp-nav a:focus-visible,.cp-social a:focus-visible,.cp-cta:focus-visible,.cp-x:focus-visible{outline:2px solid var(--maroon);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.cp-card,.cp-cta,.cp-scrim,.nh-name .tw span{transition:none}.nh-compass .cmp-n{transition:none}}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .nhdr{top:12px;left:16px;right:12px}
   .nh-name{font-size:16px}.nh-compass{font-size:16px;gap:8px}.nh-compass .cmp{width:20px;height:20px}
   .cp-wrap{top:10px;left:10px;right:10px;flex-direction:column-reverse;gap:8px;overflow:auto;max-height:calc(100% - 20px);border-radius:16px}
@@ -1713,7 +1713,7 @@ a.awr-btn{text-decoration:none}
   .cp-cta{height:52px;font-size:15px;border-radius:12px}
 }
 .nh-cur{transition:opacity .17s ease,transform .26s var(--ease-out)}.nh-cur.out{opacity:0;transform:translateY(-6px)}
-@media (max-width:760px){.nh-me img{width:30px;height:30px}.nh-me{gap:8px}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.nh-me img{width:30px;height:30px}.nh-me{gap:8px}}
 
 /* ---- compass menu motion pass (interaction-design, Oct 26)
    enter: cards grow out of the top-right corner, where the compass is (continuity), with a spring;
@@ -1748,7 +1748,7 @@ a.awr-btn{text-decoration:none}
 .site[data-hscroll][data-mode="works"] .works-page::before,.site[data-hscroll][data-mode="all"] .all-works::before,
 .site[data-hscroll][data-mode="case"] .case-page::before,.site[data-hscroll][data-mode="contact"] .contact-page::before{opacity:1;
   -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .nhdr{top:0;left:0;right:0;height:56px;padding:12px 12px 0 16px}
   .works-page::before,.all-works::before,.case-page::before,.contact-page::before{height:84px;margin-bottom:-84px}
   .wp-bar,.c-close{top:68px;left:16px}
@@ -1768,9 +1768,9 @@ a.awr-btn{text-decoration:none}
 .cs-bar{justify-content:flex-end}
 .nh-compass .cmp-b{opacity:0;transform:translateX(3px);transform-origin:10px 10px;transition:opacity .25s ease,transform .45s var(--spring)}
 .nh-compass .cmp-n{transition:transform .9s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
-.site[data-mode="case"] .nh-compass .cmp-n{opacity:0;transform:rotate(-135deg) scale(.4)}
-.site[data-mode="case"] .nh-compass .cmp-b{opacity:1;transform:none}
-.site[data-mode="case"] .nh-compass:hover .cmp-b{transform:translateX(-2px)}
+.site[data-back] .nh-compass .cmp-n{opacity:0;transform:rotate(-135deg) scale(.4)}
+.site[data-back] .nh-compass .cmp-b{opacity:1;transform:none}
+.site[data-back] .nh-compass:hover .cmp-b{transform:translateX(-2px)}
 
 /* caret follows the typing (positioned by world.js) */
 .nh-name .caret{position:absolute;left:0;top:50%;margin:0;transform:translate(0,-50%);transition:opacity .6s}
@@ -1839,13 +1839,13 @@ a.awr-btn{text-decoration:none}
 .cs-phnotes .sc-take{background:color-mix(in srgb,var(--ph) 40%,#123326)}
 @media (max-width:1300px){.cs-phones,.cs-phnotes{margin-left:0}}
 @media (max-width:1100px){.cs-phones{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr))}.cs-phnotes .sc-notes{grid-template-columns:1fr}}
-@media (max-width:760px){.cs-phones{gap:18px 14px;margin:4px 0 28px}.cs-phone figcaption{font-size:13px;margin-top:10px}.cs-phone .ph-frame{border-radius:26px}.ph-hint{font-size:10px}.cs-phnotes{margin:0 0 40px}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.cs-phones{gap:18px 14px;margin:4px 0 28px}.cs-phone figcaption{font-size:13px;margin-top:10px}.cs-phone .ph-frame{border-radius:26px}.ph-hint{font-size:10px}.cs-phnotes{margin:0 0 40px}}
 .cs-figs.phonevid{max-width:calc(420 * var(--u));margin-left:calc(412 * var(--u))}
 .cs-figs.phonevid .cs-fig{background:#0d0d0d;padding:calc(10 * var(--u));border-radius:calc(28 * var(--u))}
 .cs-figs.phonevid video{border-radius:calc(20 * var(--u));mix-blend-mode:normal;background:#000}
 .cs-figs.phonevid figcaption{color:rgba(255,255,255,.7);margin:calc(12 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u))}
 @media (max-width:1300px){.cs-figs.phonevid{margin-left:0}}
-@media (max-width:760px){.cs-figs.phonevid{max-width:300px;margin:4px auto 28px}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.cs-figs.phonevid{max-width:300px;margin:4px auto 28px}}
 .cs-iaf{margin:calc(40 * var(--u)) 0 0}
 .iaf-cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:calc(20 * var(--u));align-items:start}
 .iaf-rail{border-radius:calc(20 * var(--u));background:#fff;border:1px solid rgba(41,72,14,.12);overflow:hidden}
@@ -1873,7 +1873,7 @@ a.awr-btn{text-decoration:none}
 @media (max-width:1300px){.iaf-cols{grid-template-columns:1fr}.cs-screen{margin-left:0}}
 @media (max-width:1100px){.cs-screen{grid-template-columns:1fr;gap:24px}.sc-side{position:static}}
 @media (max-width:1100px){.ia-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .cs-compete{grid-template-columns:1fr}
   .cs-tiers li{font-size:15px;padding:9px 14px}
   .cc-col ul{font-size:15px}.cs-compete header b{font-size:26px}
@@ -1904,7 +1904,7 @@ a.awr-btn{text-decoration:none}
 .pr-chips{margin:0!important;display:flex;flex-wrap:wrap;gap:calc(8 * var(--u))}
 .pr-chips span{padding:calc(8 * var(--u)) calc(16 * var(--u));border-radius:999px;background:color-mix(in srgb,var(--ph) 22%,#fff);font:500 calc(17 * var(--u))/1.2 var(--sans)}
 @media (prefers-reduced-motion:reduce){.pr-card{animation:none}}
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .pr-tabs{padding-inline-start:8px;gap:2px}.pr-tabs [role=tab]{padding:12px 14px 10px;font-size:17px;gap:6px}.pr-ar{display:none}
   .pr-card{padding:20px 18px 22px;border-radius:16px}.pr-card header b{font-size:34px}.pr-story{font-size:16px!important}
   .pr-grid{grid-template-columns:1fr;gap:10px}.pr-box ul{font-size:15px}.pr-chips span{font-size:14px}
@@ -1912,13 +1912,13 @@ a.awr-btn{text-decoration:none}
 }
 
 /* slimmer outline bar (Oct 28, Doha): 44px tall, centred on the header row */
-@media (min-width:761px){
+@media (min-width:761px) and (orientation:landscape), (min-width:1101px){
   .cs-jump{top:calc(calc(32 * var(--u)) + 22px - 22px);height:44px;padding:4px;gap:2px;align-items:center}
   .cs-jump a{min-height:36px;height:36px;padding:0 calc(18 * var(--u));font-size:max(13px,calc(16 * var(--u)))}
   .cs-jump a i{width:max(18px,calc(22 * var(--u)));height:max(18px,calc(22 * var(--u)))}
 }
 
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   .cs-screen{margin:4px 0 40px}.sc-fig{padding:14px;border-radius:20px}
   .sc-notes li{grid-template-columns:32px 1fr;padding:12px 0}.sc-notes li::before{width:26px;height:26px;font-size:11px}
   .sc-notes b{font-size:16px}.sc-notes span{font-size:14px}.sc-take{font-size:16px!important;padding:16px}.sc-take small{font-size:11px}
@@ -1928,10 +1928,10 @@ a.awr-btn{text-decoration:none}
   .iaf-bell b{font-size:16px}.iaf-bell small{font-size:13px}.iaf-note{font-size:15px!important}
 }
 @media (max-width:1100px){.cs-figs.narrow{margin-left:0}.cs-figs.pair{grid-template-columns:minmax(0,1fr) 300px}}
-@media (max-width:760px){.cs-figs.pair{grid-template-columns:1fr}.cs-figs.narrow{max-width:none}.ph-scroll{flex:none;height:70vh;max-width:340px;margin:0 auto;width:100%}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.cs-figs.pair{grid-template-columns:1fr}.cs-figs.narrow{max-width:none}.ph-scroll{flex:none;height:70vh;max-width:340px;margin:0 auto;width:100%}}
 
 /* ---- phone fixes (Nov 3): website layout untouched ---- */
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   /* project folders pile up as you scroll, like the desktop stack; works.js sets each one's top so its whole body is seen first */
   .folder:not(.see){position:sticky;top:var(--stick,0px)}
   /* the outline stays under the header while reading a case */
@@ -1941,13 +1941,13 @@ a.awr-btn{text-decoration:none}
 }
 /* phones held upright: the hill is zoomed out so the cat, her, the headphones, the notebook and the laptop all fit;
    the painting sits on the bottom of the screen and its sky fades into the page sky above it */
-@media (max-width:760px) and (orientation:portrait){
+@media (max-width:1100px) and (orientation:portrait){
   .f-home .art{--W:max(100vw, calc(100vw * 1921 / 930));--H:calc(var(--W) * var(--arh) / var(--arw));
     left:calc(50vw - 1448 * var(--k));top:calc(var(--vh) - var(--H))}   /* Nov 9: framed from the cat to the laptop, both whole */
   .home-ui{top:88px}   /* Nov 9: the hello pill, title and player sit closer under the header */   /* no mask here: the plate's own fade melts its top, and a mask on a layer that zooms is costly */
 }
 /* the same zoomed-out framing on the Selected works painting (upright phones only); About keeps its full-bleed framing */
-@media (max-width:760px) and (orientation:portrait){
+@media (max-width:1100px) and (orientation:portrait){
   .f-works .art{--W:max(100vw, calc(100vw / .41));--H:calc(var(--W) * var(--arh) / var(--arw));
     left:calc(50vw - 1190 * var(--k));top:calc(var(--vh) - var(--H));   /* Nov 9: the laptop (deck to screen edge) centred on the screen */
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}
@@ -2363,7 +2363,7 @@ html:not(.editing) .ed-hidden{display:none !important}
 .ed-note.in-site{font:500 calc(28 * var(--u))/1.2 Archivo,system-ui,sans-serif;color:#FFFEEB;text-shadow:0 1px 2px rgba(2,21,28,.4);max-width:calc(900 * var(--u))}
 .editing .ed-note{pointer-events:auto;cursor:move}
 .editing .ed-note:hover{outline:1.5px dashed rgba(122,170,70,.9);outline-offset:3px}
-@media (max-width:760px){.ed-msg{display:none}}
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){.ed-msg{display:none}}
 /* ---- work journey: the index and the sheets that slide out of the folder (Doha, Oct 24) */
 .j-sheet.jw-index{z-index:9}
 .jw-hint{margin:0 0 calc(14 * var(--j))!important}
@@ -2451,3 +2451,13 @@ html:not(.editing) .ed-hidden{display:none !important}
    pictures with a pale blue box. Nothing in the keyring (or the other draggable/turnable art) can be selected now. */
 .kc-hero,.kc-hero *,.peek,.peek *,.folder,.folder *,.awr-strip,.awr-strip *{user-select:none;-webkit-user-select:none;-moz-user-select:none}
 .kc-hero img,.peek img,.folder img,.awr-strip img,.world img{-webkit-user-drag:none}
+
+/* Dec 8: touch screens get bigger tap areas on small controls (the look doesn't change) */
+@media (pointer:coarse){
+  .awr-toggle{position:relative}
+  .v-play::after{content:"";position:absolute;inset:-15px;border-radius:50%}
+  .j-prev::before,.j-next::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+  .awr-toggle::after{content:"";position:absolute;inset:-9px -4px}
+}
+/* Dec 8: squarer landscape screens (iPad, 4:3 monitors): keep her face in the frame */
+@media (orientation:landscape) and (max-aspect-ratio:3/2){ .f-home{--fx:.8} }

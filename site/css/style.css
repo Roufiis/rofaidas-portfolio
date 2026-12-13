@@ -2475,3 +2475,22 @@ html:not(.editing) .ed-hidden{display:none !important}
   .f-home .home-title{position:absolute;left:0;top:calc(77.2 * var(--u));margin-top:0;font-size:calc(148 * var(--u));letter-spacing:calc(-12 * var(--u));white-space:nowrap}
   .f-home .vibes{--u:inherit;position:absolute;left:calc(492 * var(--u));top:calc(243 * var(--u));margin-top:0}
 }
+/* About on upright phones (Dec 13): the tall meadow painting fills the screen; the notebook,
+   cup and page layers sit on the notebook painted in it. Layout from Doha's board (option 2):
+   title lower, notebook ~20% bigger around its own centre, cup a little higher. */
+@media (max-width:760px) and (orientation:portrait){
+  .f-about{--IW:max(100vw, calc(var(--vh) * 853 / 1844));--IH:calc(var(--IW) * 1844 / 853);
+    --IL:calc((100vw - var(--IW)) / 2);--IT:calc((var(--vh) - var(--IH)) / 2)}
+  .f-about::before{content:"";position:absolute;left:var(--IL);top:var(--IT);width:var(--IW);height:var(--IH);
+    background:linear-gradient(to bottom,rgba(16,34,8,.38),rgba(16,34,8,.14) 22%,rgba(16,34,8,0) 34%),url(../a/about-bg-tall.webp) 0 0/100% 100% no-repeat;z-index:0;pointer-events:none}
+  .f-about .art.bg{display:none}
+  .f-about .art{--W:calc(var(--IW) * 1.56322);--H:calc(var(--W) * var(--arh) / var(--arw));
+    left:calc(var(--IL) - var(--IW) * .41571);top:calc(var(--IT) + var(--IW) * .72944);translate:none !important}
+  .f-about .art.fg{scale:1.1965 !important;transform-origin:calc(1126.8 * var(--k)) calc(713.2 * var(--k))}
+  .f-about .art.fg > .cup,.f-about .art.fg > .cup-shadow,.f-about .art.fg > .cup-grass{scale:.83577;transform-origin:0 0}
+  .f-about .art.fg > .cup-shadow{translate:calc(-22.31 * var(--k)) calc(49.68 * var(--k) - var(--IW) * .04923)}
+  .f-about .art.fg > .cup{translate:calc(-25.29 * var(--k)) calc(97.39 * var(--k) - var(--IW) * .04923)}
+  .f-about .art.fg > .cup-grass{translate:calc(-34.24 * var(--k)) calc(49.68 * var(--k) - var(--IW) * .04923)}
+  .about-title{top:calc(var(--IT) + var(--IH) * .2429)}
+  .site[data-theme="night"] .f-about::before{filter:brightness(.5) saturate(.8) hue-rotate(12deg) contrast(1.05)}
+}

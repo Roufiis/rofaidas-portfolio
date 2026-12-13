@@ -1,0 +1,11 @@
+[
+  {
+    "name": "winter",
+    "from": "12-13",
+    "to": "01-15",
+    "scripts": [
+      "js/snow.js",
+      "js/winter-hero.js"
+    ]
+  }
+]

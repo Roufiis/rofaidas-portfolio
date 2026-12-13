@@ -2494,3 +2494,30 @@ html:not(.editing) .ed-hidden{display:none !important}
   .about-title{top:calc(var(--IT) + var(--IH) * .2429)}
   .site[data-theme="night"] .f-about::before{filter:brightness(.5) saturate(.8) hue-rotate(12deg) contrast(1.05)}
 }
+/* Winter edition (only loaded in winter, see js/snow.js) */
+.snowfall{position:fixed;inset:0;z-index:85;pointer-events:none;opacity:0;transition:opacity .6s ease-out}
+.snowfall.on{opacity:1}
+.cp-snow .sound[aria-pressed="false"] svg{opacity:.45}
+.cp-snow .sound:disabled{cursor:default;opacity:.6}
+/* winter: snow is bright, so the cream titles and hints get a soft dark halo to stay readable */
+html[data-season="winter"] .mega{text-shadow:0 1px 3px rgba(16,34,8,.35),0 4px 34px rgba(16,34,8,.55)}
+html[data-season="winter"] .selhint,html[data-season="winter"] .cue,html[data-season="winter"] #aboutCue,html[data-season="winter"] #worksCue{text-shadow:0 1px 2px rgba(16,34,8,.6);padding:10px 16px;height:auto;border-radius:999px;background:rgba(16,34,8,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html[data-season="winter"] .selhint img,html[data-season="winter"] .cue img,html[data-season="winter"] #aboutCue img,html[data-season="winter"] #worksCue img{filter:brightness(0) invert(99%) sepia(6%) saturate(600%) hue-rotate(10deg) drop-shadow(0 1px 2px rgba(16,34,8,.8))}
+html[data-season="winter"] .f-about::after{content:"";position:absolute;left:0;top:0;width:60%;height:62%;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse at 18% 34%,rgba(16,34,8,.42),rgba(16,34,8,0) 62%)}
+@media (max-width:760px) and (orientation:portrait){
+  html[data-season="winter"] .f-about::after{display:none}
+  html[data-season="winter"] .f-about::before{background:linear-gradient(to bottom,rgba(16,34,8,.5),rgba(16,34,8,.3) 24%,rgba(16,34,8,0) 42%),url(../a/about-bg-tall.webp) 0 0/100% 100% no-repeat}
+}
+/* winter: the cat's scarf sits over the neck joint, so the head sways under it and the joint never shows */
+html[data-season="winter"] .spot[data-spot="cat"]::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(../l/cat-scarf-winter.webp) 0 0/100% 100% no-repeat}
+/* winter Home: the Flow video in the hill, and the cat that turns with the cursor (js/winter-hero.js) */
+.hero-vid{position:absolute;left:56.5%;top:37%;width:35%;height:59.0455%;object-fit:fill;pointer-events:none;opacity:0;transition:opacity .4s ease-out;
+  -webkit-mask:url(../l/hero-mask-winter.png) 0 0/100% 100% no-repeat;mask:url(../l/hero-mask-winter.png) 0 0/100% 100% no-repeat}
+.cat-turn{position:absolute;left:57.0469%;top:52.5859%;width:9.0234%;height:25.4297%;pointer-events:none;opacity:0;
+  background:url(../l/cat-turn-winter.webp) 0 0/500% 500% no-repeat}
+.site.hero-live .hero-vid,.site.hero-live .cat-turn{opacity:1}
+.site.hero-live #herHead{visibility:hidden}
+.site.hero-live .cat-head,.site.hero-live .cat-tail{animation:none}
+.site.cat-vid [data-spot="cat"] .cut,.site.cat-vid [data-spot="cat"] .catpart{visibility:hidden}
+html[data-season="winter"] .site.cat-vid .spot[data-spot="cat"]::after{display:none}

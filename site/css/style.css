@@ -2507,7 +2507,7 @@ html[data-season="winter"] .f-about::after{content:"";position:absolute;left:0;t
   background:radial-gradient(ellipse at 18% 34%,rgba(16,34,8,.42),rgba(16,34,8,0) 62%)}
 @media (max-width:760px) and (orientation:portrait){
   html[data-season="winter"] .f-about::after{display:none}
-  html[data-season="winter"] .f-about::before{background:linear-gradient(to bottom,rgba(16,34,8,.5),rgba(16,34,8,.3) 24%,rgba(16,34,8,0) 42%),url(../a/about-bg-tall.webp) 0 0/100% 100% no-repeat}
+  html[data-season="winter"] .f-about::before{background:linear-gradient(to bottom,rgba(16,34,8,.5),rgba(16,34,8,.3) 24%,rgba(16,34,8,0) 42%),url(../a/about-bg-tall-winter.webp) 0 0/100% 100% no-repeat}
 }
 /* winter: the cat's scarf sits over the neck joint, so the head sways under it and the joint never shows */
 html[data-season="winter"] .spot[data-spot="cat"]::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(../l/cat-scarf-winter.webp) 0 0/100% 100% no-repeat}
@@ -2517,7 +2517,19 @@ html[data-season="winter"] .spot[data-spot="cat"]::after{content:"";position:abs
 .cat-turn{position:absolute;left:57.0469%;top:52.5859%;width:9.0234%;height:25.4297%;pointer-events:none;opacity:0;
   background:url(../l/cat-turn-winter.webp) 0 0/500% 500% no-repeat}
 .site.hero-live .hero-vid,.site.hero-live .cat-turn{opacity:1}
-.site.hero-live #herHead{visibility:hidden}
-.site.hero-live .cat-head,.site.hero-live .cat-tail{animation:none}
+html[data-season="winter"] .site.hero-live #herHead{visibility:hidden}
+html[data-season="winter"] .site.hero-live .cat-head,html[data-season="winter"] .site.hero-live .cat-tail{animation:none}
 .site.cat-vid [data-spot="cat"] .cut,.site.cat-vid [data-spot="cat"] .catpart{visibility:hidden}
 html[data-season="winter"] .site.cat-vid .spot[data-spot="cat"]::after{display:none}
+/* the winter toggle: the snowflake by the menu, the row inside it, and a clean switch-off */
+.nh-season{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;opacity:.85;transition:opacity .2s ease;margin-left:auto;margin-right:calc(10 * var(--u));pointer-events:auto}
+.nh-season::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .25s ease;pointer-events:none;background:linear-gradient(135deg,rgba(186,228,255,.42),rgba(255,255,255,.08) 60%,rgba(186,228,255,.20));-webkit-backdrop-filter:blur(8px) saturate(1.5);backdrop-filter:blur(8px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 10px rgba(186,228,255,.25),0 0 14px rgba(170,220,255,.45),0 2px 8px rgba(2,21,28,.14)}
+.nh-season:hover::before,.nh-season[aria-pressed="true"]::before{opacity:1}
+.nh-season .cmp{position:relative;z-index:1;transition:scale .12s ease-out,transform .5s var(--spring)}
+.nh-season:hover{opacity:1}
+.nh-season:active .cmp{scale:.88}
+.nh-season[aria-pressed="true"]{opacity:1}
+.nh-season[aria-pressed="true"] .cmp{transform:rotate(30deg);filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+.site[data-dive] .nh-season{opacity:0;pointer-events:none}
+.cp-season .sound[aria-pressed="false"] svg{opacity:.45}
+html:not([data-season="winter"]) .snowfall,html:not([data-season="winter"]) .hero-vid,html:not([data-season="winter"]) .cat-turn,html:not([data-season="winter"]) .cp-snow{display:none!important}

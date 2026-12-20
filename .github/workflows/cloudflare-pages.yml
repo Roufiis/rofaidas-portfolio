@@ -3,9 +3,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # every night just after midnight in Cairo, so seasonal editions start and end on their own (see seasons.json)
-  schedule:
-    - cron: "5 22 * * *"
 concurrency:
   group: cloudflare-pages
   cancel-in-progress: true
@@ -47,9 +44,8 @@ jobs:
           if [ "$BR" != "main" ]; then
             curl -s -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" --data '{"production_branch":"main"}' "$API" | jq -c '{success, errors, branch: .result.production_branch}'
           fi
-      # seasonal editions: inside a season's dates (seasons.json) the page uses the season's images and script; outside them the original site goes up
-      - name: Apply the season
-        run: python3 tools/season.py site
+      # the winter edition is no longer applied at deploy time: the site ships as the original,
+      # and js/edition.js turns winter on per visitor (the snowflake toggle)
       # every deploy stamps the page's script and style links with this commit, so a browser never mixes a new page with an old cached script
       - name: Stamp script and style links with this commit
         run: sed -i -E "s/\?v=[A-Za-z0-9]+\"/?v=${GITHUB_SHA::7}\"/g" site/index.html && grep -o '?v=[a-z0-9]*' site/index.html | sort | uniq -c

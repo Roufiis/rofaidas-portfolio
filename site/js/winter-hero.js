@@ -15,7 +15,7 @@
   v.addEventListener("playing", function () { site.classList.add("hero-live"); });
 
   /* only play while Home is on screen */
-  function home() { return site.getAttribute("data-mode") === "world" && site.getAttribute("data-face") === "0" && !document.hidden; }
+  function home() { return document.documentElement.getAttribute("data-season") === "winter" && site.getAttribute("data-mode") === "world" && site.getAttribute("data-face") === "0" && !document.hidden; }
   function sync() { if (home()) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
   new MutationObserver(sync).observe(site, { attributes: true, attributeFilter: ["data-mode", "data-face"] });
   document.addEventListener("visibilitychange", sync); sync();

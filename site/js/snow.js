@@ -64,7 +64,7 @@
     if (cp && !cp.hidden) return false;
     return true;
   }
-  function wanted() { return !userOff && !reduce.matches && !document.hidden; }
+  function wanted() { return document.documentElement.getAttribute("data-season") === "winter" && !userOff && !reduce.matches && !document.hidden; }
 
   var raf = 0, last = 0, t = 0, shown = false;
   function frame(now) {

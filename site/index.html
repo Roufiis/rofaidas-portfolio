@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Inter:wght@400;500;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600;700&family=Patrick+Hand&family=Courier+Prime:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="a/closeup.webp" imagesrcset="a/closeup-m.webp 2160w, a/closeup.webp 3600w" imagesizes="(max-width: 760px) 1300px, (pointer: coarse) 1300px, 103vw" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css?v=20261205">
+<script>try{if(localStorage.getItem("edition")==="winter")document.documentElement.setAttribute("data-season","winter")}catch(e){}</script>
 <script src="js/videos.js?v=20261205"></script>
 </head>
 <body>
@@ -34,6 +35,7 @@
   <!-- ============================================================ header (Figma "new header", Oct 26) -->
   <header class="nhdr" id="gnav">
     <a class="nh-me" href="#home" data-go="home" aria-label="Rofaida Abdelwahap, back home"><img src="f/avatar.webp" alt="" width="40" height="40"><span class="nh-name" aria-hidden="true"><span class="tw">Rofaida Abdelwahap</span><i class="caret"></i></span></a>
+    <button class="nh-season" id="seasonBtn" type="button" aria-pressed="false" title="Winter edition"><span class="sr">Winter edition</span><svg class="cmp" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 10L10.0 2.4M10.0 5.1L11.97 3.72M10.0 5.1L8.03 3.72M10 10L3.42 6.2M5.76 7.55L5.55 5.16M5.76 7.55L3.58 8.56M10 10L3.42 13.8M5.76 12.45L3.58 11.44M5.76 12.45L5.55 14.84M10 10L10.0 17.6M10.0 14.9L8.03 16.28M10.0 14.9L11.97 16.28M10 10L16.58 13.8M14.24 12.45L14.45 14.84M14.24 12.45L16.42 11.44M10 10L16.58 6.2M14.24 7.55L16.42 8.56M14.24 7.55L14.45 5.16"/></svg></button>
     <button class="nh-compass" id="compassBtn" type="button" aria-expanded="false" aria-controls="compass" aria-haspopup="dialog"><span class="sr">Open the menu. You are on: </span><svg class="cmp" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="cmp-n" d="M10.7754 10.7754L6.89453 13.1045L9.22363 9.22363L13.1045 6.89453L10.7754 10.7754Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path class="cmp-b" d="M11.6 6.4 8 10l3.6 3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nh-cur" id="navCur">Home</span></button>
   </header>
 
@@ -70,6 +72,11 @@
         <rect class="bar" x="15" y="8.25" width="1.5" height="7.5" rx=".75" fill="#2491CC"/>
         <rect class="bar" x="18.75" y="6.75" width="1.5" height="10.5" rx=".75" fill="#2491CC"/>
       </svg>
+    </button>
+          </div>
+          <div class="cp-sound cp-season"><span>Winter edition</span>
+    <button class="sound" id="seasonBtn2" aria-pressed="false" aria-label="Winter edition">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2491CC" stroke-width="1.6" stroke-linecap="round"><path d="M12 12L12.0 2.8M12.0 6.0L14.38 4.34M12.0 6.0L9.62 4.34M12 12L4.03 7.4M6.8 9.0L6.55 6.11M6.8 9.0L4.18 10.23M12 12L4.03 16.6M6.8 15.0L4.18 13.77M6.8 15.0L6.55 17.89M12 12L12.0 21.2M12.0 18.0L9.62 19.66M12.0 18.0L14.38 19.66M12 12L19.97 16.6M17.2 15.0L17.45 17.89M17.2 15.0L19.82 13.77M12 12L19.97 7.4M17.2 9.0L19.82 10.23M17.2 9.0L17.45 6.11"/></svg>
     </button>
           </div>
         </div>
@@ -585,5 +592,6 @@
   </svg>
 </div>
 <script src="js/main.js?v=20261205"></script>
+<script src="js/edition.js?v=20261205" defer></script>
 </body>
 </html>

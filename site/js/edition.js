@@ -54,12 +54,41 @@
     /* the snow and the Home video listen for this and start or pause themselves */
     document.dispatchEvent(new Event("visibilitychange"));
   }
+  /* the switch fades through a soft icy white instead of cutting */
+  var fade = null, fading = false;
+  var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  function waitForImages(done) {
+    var imgs = document.querySelectorAll("img"), waits = [];
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      if (!im.complete && im.decode) waits.push(im.decode().catch(function () {}));
+    }
+    var fired = false, fire = function () { if (!fired) { fired = true; done(); } };
+    Promise.all(waits).then(fire, fire);
+    setTimeout(fire, 1200); /* don't hold the fade hostage to a slow image */
+  }
   function toggle() {
+    if (fading) return;
     var on = !winter();
     try { on ? localStorage.setItem(KEY, "winter") : localStorage.removeItem(KEY); } catch (e) {}
-    apply(on);
+    if (reduce.matches || !fade) { apply(on); return; }
+    fading = true;
+    fade.style.transitionDuration = ".3s";
+    fade.classList.add("on");
+    setTimeout(function () {
+      apply(on);
+      waitForImages(function () {
+        fade.style.transitionDuration = ".65s";
+        fade.classList.remove("on");
+        setTimeout(function () { fading = false; }, 700);
+      });
+    }, 320);
   }
   function init() {
+    fade = document.createElement("div");
+    fade.className = "edition-fade";
+    fade.setAttribute("aria-hidden", "true");
+    document.body.appendChild(fade);
     ["seasonBtn", "seasonBtn2"].forEach(function (id) {
       var b = document.getElementById(id);
       if (b) b.addEventListener("click", toggle);

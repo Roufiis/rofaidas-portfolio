@@ -1,5 +1,5 @@
 /* Winter edition, Home: the Flow video plays in the hill (her head sways), and the
-   cat moves on its own: a gentle head sway, and now and then the head turn from the same video.
+   cat sways its head, and looks toward the cursor or finger when one moves (frames from Flow).
    Loaded only in winter (tools/season.py). Reduced motion: nothing moves, the still scene stays. */
 (function () {
   var site = document.getElementById("site"), her = document.getElementById("herHead");
@@ -20,34 +20,44 @@
   new MutationObserver(sync).observe(site, { attributes: true, attributeFilter: ["data-mode", "data-face"] });
   document.addEventListener("visibilitychange", sync); sync();
 
-  /* the cat, on its own: a gentle right-left sway of the head, and now and then the head turn
-     from the Flow video (it turns to look right, holds, and turns back). Never follows the cursor. */
-  var head = document.getElementById("catHead"), COLS = 5, TURN = 23, CLEAN = 24, FPS = 12;
-  function frame(i) { cat.style.backgroundPosition = (i % COLS) * 25 + "% " + Math.floor(i / COLS) * 25 + "%"; }
-  frame(CLEAN);
-  function rnd(a, b) { return a + Math.random() * (b - a); }
-  var mode = "sway", t0 = performance.now(), len = rnd(5, 8), raf = 0;
-  function next(now) {
-    if (mode === "sway" && site.classList.contains("hero-live")) { mode = "turn"; len = (TURN * 2) / FPS + 0.7; site.classList.add("cat-vid"); head.style.transform = ""; }
-    else { mode = "sway"; len = rnd(6, 10); site.classList.remove("cat-vid"); frame(CLEAN); }
-    t0 = now;
+  /* the cat, straight from the Flow video, whole (body, scarf and tail together, never split).
+     On its own it plays the video's calm sway. When the cursor (or a finger on phones) moves,
+     the cat turns its head after it, with the video's own head turn. */
+  var COLS = 8, LAST = 47, REST = 13, PEAK = 23, FPS = 11;
+  var cat2 = document.createElement("div"); cat2.className = "cat-scrub b"; cat2.setAttribute("aria-hidden", "true");
+  cat.className = "cat-scrub"; plate.insertBefore(cat2, her); site.classList.add("cat-vid");
+  function pos(i) { return (i % COLS) * (100 / (COLS - 1)) + "% " + Math.floor(i / COLS) * (100 / 5) + "%"; }
+  function show(f) {
+    var a = Math.floor(f), b = Math.min(LAST, a + 1);
+    cat.style.backgroundPosition = pos(a); cat2.style.backgroundPosition = pos(b);
+    cat2.style.setProperty("--k", (f - a).toFixed(3));
   }
+  var target = 0, cur = 0, sway = 0, last = -1e9, prev = performance.now(), raf = 0;
+  function aim(x) {
+    var r = cat.getBoundingClientRect();
+    target = Math.max(0, Math.min(1, ((r.left + r.width * 0.42) - x) / (innerWidth * 0.34)));
+    last = performance.now(); go();
+  }
+  addEventListener("mousemove", function (e) { aim(e.clientX); });
+  addEventListener("touchstart", function (e) { if (e.touches[0]) aim(e.touches[0].clientX); }, { passive: true });
+  addEventListener("touchmove", function (e) { if (e.touches[0]) aim(e.touches[0].clientX); }, { passive: true });
   function tick(now) {
     raf = 0;
-    var t = (now - t0) / 1000;
-    if (t >= len) { next(now); t = 0; }
-    if (mode === "sway") {
-      var env = Math.min(1, t / 0.9, (len - t) / 0.9);               /* starts and ends at rest */
-      env = env * env * (3 - 2 * env);
-      head.style.transform = "rotate(" + (Math.sin(t * 2 * Math.PI / 3.2) * 8 * env).toFixed(2) + "deg)";
-    } else {
-      var f = t * FPS, i = f < TURN ? f : f < TURN + 0.7 * FPS ? TURN : TURN * 2 + 0.7 * FPS - f;   /* turn, hold, turn back */
-      frame(Math.max(0, Math.min(TURN, Math.round(i))));
+    var dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+    var follow = now - last < 1600;
+    if (follow || cur > 0.015) {
+      cur += ((follow ? target : 0) - cur) * (1 - Math.exp(-dt * (follow ? 5 : 2.2)));
+      sway = REST;
+      show(REST + cur * (PEAK - REST));
+    } else {                                     /* nobody is moving: the video's own calm sway */
+      cur = 0; sway += dt * FPS;
+      var p = sway % (2 * REST), f = p <= REST ? p : 2 * REST - p;
+      show(f);
     }
     if (home()) raf = requestAnimationFrame(tick);
   }
-  function go() { if (!raf && home()) { raf = requestAnimationFrame(tick); } }
+  function go() { if (!raf && home()) { prev = performance.now(); raf = requestAnimationFrame(tick); } }
   new MutationObserver(go).observe(site, { attributes: true, attributeFilter: ["data-mode", "data-face"] });
   document.addEventListener("visibilitychange", go);
-  v.addEventListener("playing", go);
+  v.addEventListener("playing", go); go();
 })();

@@ -2511,13 +2511,14 @@ html[data-season="winter"] .f-about::after{content:"";position:absolute;left:0;t
 }
 /* winter: the cat's scarf sits over the neck joint, so the head sways under it and the joint never shows */
 html[data-season="winter"] .spot[data-spot="cat"]::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(../l/cat-scarf-winter.webp) 0 0/100% 100% no-repeat}
-/* winter Home: the Flow video in the hill, and the cat that turns with the cursor (js/winter-hero.js) */
+/* winter Home: the Flow video in the hill, and the whole cat from the same video (js/winter-hero.js) */
 .hero-vid{position:absolute;left:56.5%;top:37%;width:35%;height:59.0455%;object-fit:fill;pointer-events:none;opacity:0;transition:opacity .4s ease-out;
   -webkit-mask:url(../l/hero-mask-winter.png) 0 0/100% 100% no-repeat;mask:url(../l/hero-mask-winter.png) 0 0/100% 100% no-repeat}
-.cat-turn{position:absolute;left:57.0469%;top:52.5859%;width:9.0234%;height:25.4297%;pointer-events:none;opacity:0;
-  background:url(../l/cat-turn-winter.webp) 0 0/500% 500% no-repeat}
-.site.hero-live .hero-vid,.site.hero-live .cat-turn{opacity:1}
+.cat-scrub{position:absolute;left:56.5%;top:50.9453%;width:10.5%;height:28.5469%;pointer-events:none;opacity:0;
+  background:url(../l/cat-scrub-winter.webp) 0 0/800% 600% no-repeat}
+.site.hero-live .hero-vid,.site.hero-live .cat-scrub{opacity:1}
+.site.hero-live .cat-scrub.b{opacity:var(--k,0)}
 .site.hero-live #herHead{visibility:hidden}
-.site.hero-live .cat-head,.site.hero-live .cat-tail{animation:none}
-.site.cat-vid [data-spot="cat"] .cut,.site.cat-vid [data-spot="cat"] .catpart{visibility:hidden}
-html[data-season="winter"] .site.cat-vid .spot[data-spot="cat"]::after{display:none}
+.site.hero-live .cat-head{animation:none}
+.site.hero-live.cat-vid [data-spot="cat"] .cut,.site.hero-live.cat-vid [data-spot="cat"] .catpart{visibility:hidden}
+html[data-season="winter"] .site.hero-live.cat-vid .spot[data-spot="cat"]::after{display:none}

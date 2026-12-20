@@ -46,8 +46,20 @@
     }
     if (home()) raf = requestAnimationFrame(tick);
   }
-  function go() { if (!raf && home()) { raf = requestAnimationFrame(tick); } }
+  function go() { if (!raf && home()) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
   new MutationObserver(go).observe(site, { attributes: true, attributeFilter: ["data-mode", "data-face"] });
   document.addEventListener("visibilitychange", go);
   v.addEventListener("playing", go);
+
+  /* the winter toggle: when winter goes off mid-animation, leave the scene exactly as the
+     original expects it (no stuck cat-vid class, no leftover head rotation) */
+  new MutationObserver(function () {
+    if (document.documentElement.getAttribute("data-season") !== "winter") {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      v.pause();
+      site.classList.remove("cat-vid");
+      mode = "sway"; len = rnd(6, 10);
+      head.style.transform = ""; frame(CLEAN);
+    } else { sync(); go(); }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-season"] });
 })();
